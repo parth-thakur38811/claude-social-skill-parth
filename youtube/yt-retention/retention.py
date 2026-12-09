@@ -41,6 +41,8 @@ def load_csv(path):
     return rows
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):   # Windows pipes default to cp1252, which cannot print ₹ or emoji
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     a = sys.argv[1:]
     as_json = "--json" in a; a = [x for x in a if x != "--json"]
     tr = a[a.index("--transcript") + 1] if "--transcript" in a else None

@@ -26,7 +26,7 @@ about the words on screen, not a claim about why the video worked.
 import json, os, re, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FORMULAS = json.load(open(os.path.join(HERE, "..", "yt-script", "hooks.json")))["hooks"]
+FORMULAS = json.load(open(os.path.join(HERE, "..", "yt-script", "hooks.json"), encoding="utf-8"))["hooks"]
 
 def video(d, channel):
     url = d.get("url") or d.get("webpage_url") or ""
@@ -49,7 +49,7 @@ def flatten(d, channel=None):
     return [video(d, channel)]
 
 def load_rows(path):
-    raw = open(path).read()
+    raw = open(path, encoding="utf-8-sig").read()
     try:
         docs = [json.loads(raw)]
     except json.JSONDecodeError:                          # yt-dlp -j: one JSON object per line
@@ -65,6 +65,8 @@ def classify(title):
     return scored[0][1] if scored else "Unclassified"
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):   # Windows pipes default to cp1252, which cannot print ₹ or emoji
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     a = sys.argv[1:]
     as_json = "--json" in a; a = [x for x in a if x != "--json"]
     lo = float(a[a.index("--min") + 1]) if "--min" in a else 1.5
