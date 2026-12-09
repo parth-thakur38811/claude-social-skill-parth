@@ -10,8 +10,17 @@ python3 swipe.py collected.json --min 2.0
 ## Collecting the input
 
 You need at least **four videos per channel** or a median means nothing, and the tool will skip the
-channel and tell you it did. Collect them however the user prefers - `yt-dlp --flat-playlist -J`
-against a channel URL is the fastest, the public page works, a manual list works.
+channel and tell you it did. Collect them however the user prefers. yt-dlp is the fastest, and
+`swipe.py` reads its output as it is, one file per channel:
+
+```bash
+yt-dlp --flat-playlist --playlist-end 30 -J "https://www.youtube.com/@channel/videos" > channel.json
+python3 swipe.py channel1.json channel2.json --min 2.0
+```
+
+Point it at the `/videos` tab: our YouTube is long-form, so compare long videos. If a file also
+holds Shorts, they get their own median and show as "Channel (Shorts)". The public page or a manual
+list also works:
 
 ```json
 [{"channel":"...","title":"...","views":412000,"url":"...","duration":613}]
@@ -29,8 +38,3 @@ should say so when you present it.
 What to hand back: the top five with their multiples, the formula each used, and the ONE structural
 thing they share. Then the harder line - which of those the user could actually make this week, in
 their voice, with what they have.
-
-## The gate
-
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**

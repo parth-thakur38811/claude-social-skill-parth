@@ -8,16 +8,6 @@ python3 title.py --title "..." --thumb "AI RAN IT"
 python3 title.py titles.txt            # one per line, ranked
 ```
 
-## Before you write
-
-1. Read `voice.md` at the root of this skill if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
-
 ## Rules the tool enforces, and why
 
 - **60 characters** is where desktop search truncates, **40** is a mobile home feed. Both are
@@ -33,8 +23,3 @@ python3 title.py titles.txt            # one per line, ranked
 Generate ten titles, run them all through `title.py`, show the user the top three with their scores
 and the specific issue on each. For the winner, write the thumbnail brief: the expression, the
 framing, the three words, and what the background has to do to hold contrast at feed size.
-
-## The gate
-
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**

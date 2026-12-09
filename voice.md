@@ -21,8 +21,9 @@ Numbers without a source on screen. That AI caused something when a study only s
 First-person results that did not happen.
 
 ## Format
-- Long video: 3 to 6 minutes, one every Saturday. Shorts: 9:16, cut from the long video.
-- First word at 0:00. Logo zoom at the end, or after the first line.
+- Long video (YouTube): 3 to 6 minutes, 16:9, one every Saturday.
+- Short (Instagram Reel): 9:16, 90 to 120 words, written and made on its own when asked. Never cut from a long video.
+- Both: first word at 0:00. Logo zoom at the end, or after the first line.
 - Real document screenshots with yellow highlights, source named on screen, yellow progress bar on top.
 - Name tag when a public figure appears: Anton caps with a yellow bar.
 - White subtitles, current word in yellow. Copyright-free media only.

@@ -13,11 +13,15 @@ WHAT THIS CAN AND CANNOT TELL YOU. Measured against 74 real short-form hooks (fi
 auto-captions, top-8 and bottom-8 by views across five channels): it separates deliberately bad
 hooks from real ones well, and it separates a creator's own hits from their own misses barely at
 all. Treat a low score as a reason to look again, never a high score as a promise.
+
+SPOKEN NUMBERS. A voice-over script spells numbers out ("six lakh", "nineteen percent", "twenty
+twenty two"), so they are read as numbers: 600,000, 19%, 2022. Lakh and crore count. A lone "one"
+does not, because "the one thing" is not a figure. Brevity still counts the words as spoken.
 """
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FORMULAS = json.load(open(os.path.join(HERE, "hooks.json")))["hooks"]
+FORMULAS = json.load(open(os.path.join(HERE, "hooks.json"), encoding="utf-8"))["hooks"]
 
 FILLER = {"basically","actually","literally","just","really","very","so","kind","sort","like",
           "guys","hey","welcome","today","video","subscribe","channel"}
@@ -29,6 +33,41 @@ STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before
 CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually)\b", re.I)
 
 def words(t): return re.findall(r"[a-z0-9'%$.]+", t.lower())
+
+ONES = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve "
+                                   "thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+TENS = {w: 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+SCALES = {"hundred": 100, "thousand": 1000, "lakh": 10**5, "lakhs": 10**5, "crore": 10**7,
+          "crores": 10**7, "million": 10**6, "billion": 10**9}
+_NUM = "|".join(sorted([*ONES, *TENS, *SCALES], key=len, reverse=True))
+SPOKEN = re.compile(rf"\b(?:{_NUM})(?:(?:[\s-]+(?:and\s+)?)(?:{_NUM}))*\b(\s+per\s?cent\b)?", re.I)
+
+def spoken_value(ws):
+    if any(w in SCALES for w in ws):              # "one lakh twenty thousand" -> 120000
+        total = cur = 0
+        for w in ws:
+            if w in ONES: cur += ONES[w]
+            elif w in TENS: cur += TENS[w]
+            elif w == "hundred": cur = (cur or 1) * 100
+            else: total += (cur or 1) * SCALES[w]; cur = 0
+        return total + cur
+    chunks, i = [], 0                             # "twenty five" -> 25, "twenty twenty two" -> 2022
+    while i < len(ws):
+        v = TENS.get(ws[i], ONES.get(ws[i]))
+        if ws[i] in TENS and i + 1 < len(ws) and ONES.get(ws[i + 1], 99) < 10:
+            v += ONES[ws[i + 1]]; i += 1
+        chunks.append(v); i += 1
+    if len(chunks) == 1: return chunks[0]
+    return int("".join(f"{c:02d}" if c >= 10 else str(c) for c in chunks))
+
+def numerals(t):
+    """The hook with spoken numbers written as figures, so they score like figures."""
+    def sub(m):
+        ws = [w for w in re.split(r"[\s-]+", m.group(0).lower()) if w in ONES or w in TENS or w in SCALES]
+        if ws == ["one"] and not m.group(1): return m.group(0)
+        v = spoken_value(ws)                      # no comma under 10,000, so a year reads as 2022
+        return (f"{v:,}" if v >= 10000 else str(v)) + ("%" if m.group(1) else "")
+    return SPOKEN.sub(sub, t)
 
 def specificity(t):
     w = words(t)
@@ -76,10 +115,11 @@ def classify(t):
     return (best["name"] if best else "Unclassified"), hits
 
 def score(t):
-    parts = {n: fn(t) for n, fn in PROPS}
+    n = numerals(t)                               # brevity counts the words as spoken, the rest the figures
+    parts = {k: fn(t if k == "BREVITY" else n) for k, fn in PROPS}
     vals = list(parts.values())
     verdict = round(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals))
-    name, hits = classify(t)
+    name, hits = classify(n)
     return parts, verdict, name, hits
 
 def band(v): return "STRONG" if v >= 72 else "WORKABLE" if v >= 55 else "WEAK"
@@ -103,13 +143,15 @@ FIX = {
 }
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):   # Windows pipes default to cp1252, which cannot print ₹ or emoji
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     a = sys.argv[1:]
     as_json = "--json" in a
     a = [x for x in a if x != "--json"]
     if "--hook" in a:
         lines = [a[a.index("--hook") + 1]]
     elif a and os.path.exists(a[0]):
-        lines = [l for l in open(a[0]).read().splitlines() if l.strip()]
+        lines = [l for l in open(a[0], encoding="utf-8-sig").read().splitlines() if l.strip()]
     else:
         print(__doc__); sys.exit(1 if not a else 0)
     out = []

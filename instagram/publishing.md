@@ -10,7 +10,7 @@ Researched December 2026. Re-check anything marked (check) every few weeks.
 - Judge after several days, not hours.
 
 ## Required every time
-- **AI label.** Meta requires a label on realistic-sounding AI audio, and an ElevenLabs voice is that. Turn on "Made with AI" (check the current name) before sharing. Since 2 December 2026 unlabelled realistic AI content loses recommendations; Instagram says the label does not hurt reach.
+- **AI label.** Meta requires a label on realistic-sounding AI audio, and an ElevenLabs voice is that. Turn on the AI label in advanced settings before sharing (viewers see it as "AI info", the name Meta has used since July 2024). Since 2 December 2026, unlabelled realistic AI content, and in some cases the profile posting it, is ineligible for recommendations on Instagram and Facebook. Instagram tells you when it limits a post's reach for this, and you can then self-disclose or request a review. Source: [Meta's newsroom post, update of 2 December 2026](https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/) (checked 9 December 2026). That post does not say whether the label itself affects reach.
 - At most 5 hashtags, in the caption, specific ones. Never #reels or #explore. They help search, not reach.
 - Public professional account. Trial reels (shown to non-followers first) need about 200 followers.
 

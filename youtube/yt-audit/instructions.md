@@ -2,16 +2,6 @@
 
 An audit that lists twenty problems is a way of avoiding the one that matters. This ends in ONE fix.
 
-## Before you write
-
-1. Read `voice.md` at the root of this skill if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
-
 ## What to look at, in this order
 
 1. **The last ten titles, as a set.** Read them as a list, the way the channel page shows them. Do
@@ -23,7 +13,7 @@ An audit that lists twenty problems is a way of avoiding the one that matters. T
    `../yt-script/hookscore.py`. This is where most channels lose.
 4. **Upload rhythm.** Not frequency - CONSISTENCY. Six videos in one week and then nothing for a
    month is worse than one a fortnight forever.
-5. **The retention shape**, if they can export it. `/yt-retention`.
+5. **The retention shape**, if they can export it. `../yt-retention`.
 
 ## What to hand back
 
@@ -33,8 +23,3 @@ An audit that lists twenty problems is a way of avoiding the one that matters. T
 - What NOT to do yet, and why.
 
 Never open an audit with praise you do not mean, and never end one with a list of twenty things.
-
-## The gate
-
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**

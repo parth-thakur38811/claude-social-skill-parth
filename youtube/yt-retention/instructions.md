@@ -3,12 +3,17 @@
 The retention graph is the only honest feedback YouTube gives you. Almost nobody exports it.
 
 ```bash
-python3 retention.py retention.csv --duration 600
-python3 retention.py retention.csv --transcript transcript.srt
+python3 retention.py retention.csv --duration 300
+python3 retention.py retention.csv --duration 300 --transcript transcript.srt
 ```
 
 Getting the file: Studio -> a video -> Analytics -> Engagement -> the audience-retention chart ->
-the download icon -> "Audience retention".
+the download icon -> "Audience retention". Always pass `--duration` (the video's length in
+seconds) when the position column is a percentage; without it there are no timestamps.
+
+**Long-form only.** Our YouTube is long videos; short-form goes on Instagram and is judged with
+Instagram's numbers in `review.md`. The tool refuses anything under 60 seconds instead of giving it
+long-form advice.
 
 ## Three different problems
 
@@ -24,9 +29,4 @@ the download icon -> "Audience retention".
 
 Name the single biggest leak and one change for it. Not a list of five. Then, only if asked, the
 rest. And if the hook leak is healthy and the slide is flat, say the video is fine and the problem
-is packaging - send them to `/yt-package`.
-
-## The gate
-
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+is packaging - send them to `../yt-package`.
