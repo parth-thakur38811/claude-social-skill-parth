@@ -24,8 +24,3 @@ that section, in the user's voice, three to five words.
 
 Chapters are also a retention diagnostic: if a section cannot be named in five words, it is two
 sections or it is filler.
-
-## The gate
-
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**

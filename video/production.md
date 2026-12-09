@@ -4,6 +4,8 @@
 ElevenLabs text to speech, voice "Brady J - Engaging E-Learning Tutor", Eleven v4, stability 50, similarity 75. One credit per character. Use "we", not "I". The download lands in Downloads.
 
 ## House style (9:16, 1080x1920, 30 fps)
+The numbers here, the renderer and `mix.py` are built for Shorts (Instagram, 9:16). Long videos (YouTube) are 16:9, 1920x1080, with the same look; move positions such as the subtitle line to suit the wider frame. There is no long-video renderer yet.
+
 - Logo zoom-out with a click for half a second while the first words play, and again at the end with the handle.
 - Anton caps for big text, white then yellow (#FFDE00). Inter Bold subtitles, two or three words, current word yellow, at y 1400 so the app's buttons do not cover them.
 - Real screenshots of reports and articles on white rounded cards over dark, source and date above, yellow highlight sweeping as the words are spoken, typing sound underneath.

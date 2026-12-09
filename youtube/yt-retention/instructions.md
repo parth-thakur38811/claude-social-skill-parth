@@ -29,9 +29,4 @@ long-form advice.
 
 Name the single biggest leak and one change for it. Not a list of five. Then, only if asked, the
 rest. And if the hook leak is healthy and the slide is flat, say the video is fine and the problem
-is packaging - send them to `/yt-package`.
-
-## The gate
-
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+is packaging - send them to `../yt-package`.

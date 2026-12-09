@@ -1,5 +1,7 @@
 # YouTube publishing
 
+Long videos only. Shorts go on Instagram (`../instagram/publishing.md`).
+
 1. Studio > Create > Upload (`studio.youtube.com/channel/<CHANNEL_ID>/videos/upload?d=ud`). The built-in browser cannot attach files: the owner drops the video in, Claude fills in the rest. Claude in Chrome can attach files up to 3.8 MB only.
 2. Title under 60 characters plus the credit. **On ElevenLabs' free plan the title must include "elevenlabs.io" or "11.ai"**, and the audio cannot be used commercially, even after upgrading later. Before applying for monetization, upgrade and make new audio.
 3. Description: two lines anyone would search for, sources with links, then credits (voice, footage, music, sounds).
