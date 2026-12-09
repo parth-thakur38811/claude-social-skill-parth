@@ -1,11 +1,25 @@
-import json,subprocess,sys,numpy as np
+import atexit,json,os,subprocess,sys,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 W,H,FPS=1080,1920,30
 END=52.3
 A=json.load(open('align.json'))
-ANT='/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'
-INT='/usr/share/fonts/opentype/inter/Inter-Bold.otf'
-INTM='/usr/share/fonts/opentype/inter/Inter-Medium.otf'
+# ---- fonts: looked up by file name, so the same script runs on Linux, macOS and Windows.
+# Put Anton and Inter (both free on Google Fonts) in video/fonts/, set QUBIX_FONTS, or install them.
+FONT_DIRS=[os.environ.get('QUBIX_FONTS',''),os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts'),
+ '/usr/share/fonts',os.path.expanduser('~/.local/share/fonts'),os.path.expanduser('~/Library/Fonts'),'/Library/Fonts',
+ os.path.join(os.environ.get('LOCALAPPDATA',''),'Microsoft','Windows','Fonts'),os.path.join(os.environ.get('WINDIR','C:/Windows'),'Fonts')]
+def font(*names):
+    want=[n.lower() for n in names]
+    for d in FONT_DIRS:
+        if not d or not os.path.isdir(d):continue
+        for root,_,files in os.walk(d):
+            have={f.lower():f for f in files}
+            for n in want:
+                if n in have:return os.path.join(root,have[n])
+    sys.exit(f'font not found: {names[0]}. Put it in video/fonts/ or set QUBIX_FONTS to the folder that has it.')
+ANT=font('Anton-Regular.ttf')
+INT=font('Inter-Bold.otf','Inter-Bold.ttf','Inter_18pt-Bold.ttf','Inter_24pt-Bold.ttf','Inter_28pt-Bold.ttf')
+INTM=font('Inter-Medium.otf','Inter-Medium.ttf','Inter_18pt-Medium.ttf','Inter_24pt-Medium.ttf','Inter_28pt-Medium.ttf')
 F=lambda p,s:ImageFont.truetype(p,s)
 Y=(255,222,0)
 # ---- captions: display word + number of aligned tokens
@@ -53,14 +67,19 @@ def ease(x):x=min(1,max(0,x));return x*x*(3-2*x)
 # ---- vignette
 yy,xx=np.mgrid[0:H,0:W];r=np.sqrt(((xx-W/2)/(W*.75))**2+((yy-H/2)/(H*.62))**2)
 VIG=np.clip(1.0-0.75*np.clip(r-0.35,0,1),0.2,1)[...,None].astype(np.float32)*0.72
-# ---- footage reader
+# ---- footage reader: any size or frame rate is filled to 1080x1920 (centre crop) at 30 fps
 class Clip:
-    def __init__(s,f): s.p=subprocess.Popen(['ffmpeg','-v','error','-i',f,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE,bufsize=10**8);s.last=None
+    def __init__(s,f):
+        if not os.path.exists(f):sys.exit(f'missing footage: {f}')
+        vf=f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}'
+        s.f=f;s.last=None;s.p=subprocess.Popen(['ffmpeg','-v','error','-i',f,'-vf',vf,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE,bufsize=10**8)
     def next(s):
         b=s.p.stdout.read(W*H*3)
         if len(b)==W*H*3:s.last=np.frombuffer(b,np.uint8).reshape(H,W,3)
-        return s.last
+        elif s.last is None:sys.exit(f'no frames from {s.f}: is it a video ffmpeg can read?')
+        return s.last  # past the clip's end, its last frame holds
 clips={}
+atexit.register(lambda:[c.p.kill() for c in clips.values()])  # stop unread readers quietly, not with broken-pipe errors
 def foot(name):
     if name not in clips:clips[name]=Clip(f'f_{name}.mp4')
     return (clips[name].next()*VIG).astype(np.uint8)
@@ -159,7 +178,9 @@ def frame(t):
     fr[:14]=(30,30,30);fr[:14,:int(W*min(1,t/END))]=Y
     blit(fr,CP,36,1850);return fr
 if __name__=='__main__':
-    if sys.argv[1]=='test':
+    # python example_short_renderer.py test 3.0 10.5  -> preview frames t_03.00.jpg, t_10.50.jpg
+    # python example_short_renderer.py                -> video.tmp.mp4 (no sound; mix.py adds voice and music)
+    if len(sys.argv)>1 and sys.argv[1]=='test':
         for t in map(float,sys.argv[2:]):Image.fromarray(frame(t)).resize((360,640),Image.LANCZOS).save(f't_{t:05.2f}.jpg',quality=90)
     else:
         p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p','video.tmp.mp4'],stdin=subprocess.PIPE)

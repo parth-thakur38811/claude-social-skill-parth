@@ -13,10 +13,13 @@ ElevenLabs text to speech, voice "Brady J - Engaging E-Learning Tutor", Eleven v
 - **Music low:** keep it well under the voice. Use volume 0.14 before ducking (gaps near -31 dB, speech near -18 dB). Master to -14 LUFS.
 
 ## How
-1. Align words to audio: pocketsphinx forced alignment works offline (`align_words.py`); add unknown words such as "lakh" to its dictionary.
-2. Screenshots: built-in browser at desktop size, raise the paragraph's font size to about 34px, capture, crop the scrollbar.
-3. Draw frames in Python and pipe them to ffmpeg (`example_short_renderer.py` is the full code for Short 01; change the captions, scenes and highlights). About 30 seconds to render.
-4. Look at test frames first: highlights cover whole words, nothing overlaps, sources readable.
+1. **Align words to audio**, offline with pocketsphinx: `python align_words.py script.txt voice.mp3` writes `align.json`. `script.txt` is the narration exactly as spoken, numbers as words (`example_script.txt` is Short 01's). Any audio format works; it is converted for you. If it stops on unknown words, add them to `EXTRA` in `align_words.py` with their phones.
+2. **Screenshots**: built-in browser at desktop size, raise the paragraph's font size to about 34px, capture, crop the scrollbar. They go in `shots/`.
+3. **Footage**: any size or frame rate. The renderer fills 1080x1920 with a centre crop at 30 fps. Name each clip `f_<name>.mp4`.
+4. **Fonts**: Anton and Inter (both free on Google Fonts). Put the files in `video/fonts/`, or set `QUBIX_FONTS` to their folder, or install them.
+5. **Render**: draw frames in Python and pipe them to ffmpeg. `example_short_renderer.py` is the full code for Short 01; change the captions, scenes and highlights. `python example_short_renderer.py test 3.0 10.5` saves preview frames; run it with no arguments for `video.tmp.mp4`, which has no sound.
+6. **Look at test frames first**: highlights cover whole words, nothing overlaps, sources readable.
+7. **Mix**: `python mix.py video.tmp.mp4 voice.mp3 music.mp3 -o short.mp4` puts the voice and music under the picture, ducks the music under speech, and masters to -14 LUFS. Place the click and typing sounds in the music track first; the script does not.
 
 ## Assets
 Fill in where your files live:
