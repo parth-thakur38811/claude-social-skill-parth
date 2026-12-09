@@ -1,15 +1,48 @@
 # qubix-social
 
-A Claude skill that turns Claude into a small video team for a YouTube and Instagram channel: topic research, fact-checking, scripts with a hook scorer, ElevenLabs voice-over, a Python + ffmpeg editing pipeline for 9:16 Shorts, publishing checklists, and a weekly review.
+A Claude plugin that turns Claude into a small video team for a YouTube and Instagram channel: topic research, fact-checking, scripts with a hook scorer, ElevenLabs voice-over, a Python + ffmpeg editing pipeline for 9:16 Shorts, publishing checklists, and a weekly review.
 
 Two formats, made separately and only when you ask: long videos for YouTube, Shorts (Reels) for Instagram. A Short is never cut out of a long video.
 
 It was built for [Qubix Network](https://www.youtube.com/@QubixNetwork), a short-documentary channel for Indian students weighing a tech career. The voice and house style in `voice.md` and `video/production.md` are Qubix's. Change them to fit your channel.
 
+## Install
+
+### Claude Code
+
+This repository is a plugin marketplace (`qubix-network`) holding one plugin (`qubix-social`). In Claude Code:
+
+```
+/plugin marketplace add parth-thakur38811/claude-social-skill-parth
+/plugin install qubix-social@qubix-network
+```
+
+or from a terminal:
+
+```
+claude plugin marketplace add parth-thakur38811/claude-social-skill-parth
+claude plugin install qubix-social@qubix-network
+```
+
+Restart Claude Code, and the skill is available as `qubix-social:qubix-social`. Get later versions with `claude plugin marketplace update qubix-network` and then `claude plugin update qubix-social@qubix-network`.
+
+### Claude.ai or the Claude app
+
+Zip the `skills/qubix-social` folder so `SKILL.md` sits at the top of the zip, and add the zip as a skill.
+
+### Then
+
+Fill in the placeholders: `<CHANNEL_ID>` in `youtube/publishing.md`, the folders in `video/production.md`, and your targets in `review.md` (all under `skills/qubix-social/`).
+
+Requirements for the video pipeline: Python 3 with Pillow and NumPy, ffmpeg, pocketsphinx, the Anton and Inter fonts (free on Google Fonts; put them in `video/fonts/`, or set `QUBIX_FONTS` to their folder), and an ElevenLabs account for the voice.
+
 ## What's inside
 
 | Path | What it does |
 | --- | --- |
+| `.claude-plugin/plugin.json` | The plugin's manifest |
+| `.claude-plugin/marketplace.json` | Makes this repository a marketplace listing the plugin |
+| `skills/qubix-social/` | The skill. Every path below is inside it |
 | `SKILL.md` | Entry point: the two formats, the rules every task follows, a map of the modes, the publishing rules |
 | `voice.md` | Audience, tone, words to use and avoid, format |
 | `video/production.md` | Voice settings, house style, how a video is rendered |
@@ -21,14 +54,6 @@ It was built for [Qubix Network](https://www.youtube.com/@QubixNetwork), a short
 | `instagram/publishing.md` | What drives Reels reach, captions, AI labels |
 | `review.md` | Weekly review: what to read and when to act |
 
-## Install
-
-1. Download or clone this repo, then zip the folder so `SKILL.md` sits at its top level.
-2. Add the zip as a skill in Claude, or put the folder in `~/.claude/skills/` for Claude Code.
-3. Fill in the placeholders: `<CHANNEL_ID>` in `youtube/publishing.md`, the folders in `video/production.md`, and your targets in `review.md`.
-
-Requirements for the video pipeline: Python 3 with Pillow and NumPy, ffmpeg, pocketsphinx, the Anton and Inter fonts (free on Google Fonts; put them in `video/fonts/`), and an ElevenLabs account for the voice.
-
 ## Ground rules built in
 
 - Nothing is published without the owner's go-ahead in that chat.
@@ -39,7 +64,7 @@ Requirements for the video pipeline: Python 3 with Pillow and NumPy, ffmpeg, poc
 
 ## Credits and licence
 
-The YouTube modes in `youtube/` (the `yt-*` folders) are adapted from work by **Jake Schincariol**, used under the MIT License. His copyright notice is kept in `youtube/LICENSE`. They have been adapted and folded into this skill's pipeline. `instagram/reels.md` also adapts part of his yt-shorts mode.
+The YouTube modes in `skills/qubix-social/youtube/` (the `yt-*` folders) are adapted from work by **Jake Schincariol**, used under the MIT License. His copyright notice is kept in `skills/qubix-social/youtube/LICENSE`. They have been adapted and folded into this skill's pipeline. `instagram/reels.md` also adapts part of his yt-shorts mode.
 
 Everything else is © 2026 Qubix Network and released under the MIT License in `LICENSE`.
 

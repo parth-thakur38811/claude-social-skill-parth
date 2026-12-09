@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "qubix-network",
+  "description": "Claude plugins from Qubix Network.",
+  "owner": {
+    "name": "Parth Thakur"
+  },
+  "plugins": [
+    {
+      "name": "qubix-social",
+      "source": "./",
+      "description": "Make, publish and analyse videos: long videos for YouTube, Shorts for Instagram. Scripts, voice-over, editing, uploads and weekly reviews.",
+      "author": {
+        "name": "Parth Thakur"
+      },
+      "homepage": "https://github.com/parth-thakur38811/claude-social-skill-parth",
+      "category": "productivity"
+    }
+  ]
+}
