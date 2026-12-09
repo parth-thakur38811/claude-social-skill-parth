@@ -1,0 +1,13 @@
+{
+  "name": "qubix-social",
+  "version": "1.0.0",
+  "description": "A small video team for a YouTube and Instagram channel: long videos for YouTube, Shorts for Instagram. Topic research, fact-checking, scored hooks, ElevenLabs voice-over, a Python + ffmpeg pipeline for 9:16 Shorts, publishing checklists and a weekly review.",
+  "author": {
+    "name": "Parth Thakur",
+    "url": "https://github.com/parth-thakur38811"
+  },
+  "homepage": "https://github.com/parth-thakur38811/claude-social-skill-parth",
+  "repository": "https://github.com/parth-thakur38811/claude-social-skill-parth",
+  "license": "MIT",
+  "keywords": ["youtube", "instagram", "reels", "shorts", "video", "elevenlabs", "content"]
+}
